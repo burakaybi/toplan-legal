@@ -1,0 +1,40 @@
+/* "Buz & Mercan" — the app's own palette, so the page and the app do not
+   look like two different products. */
+:root{
+  --bg:#F2F6F8; --surface:#FBFAF8; --ink:#16324F; --muted:#5F798C;
+  --line:#E3ECF1; --coral:#FF6F61; --ice:#EAF4F8;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0F1D2B; --surface:#152634; --ink:#EAF4F8; --muted:#7793A6;
+    --line:#22394A; --coral:#FF8072; --ice:#1D3B4C;
+  }
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:720px; margin:0 auto; padding:32px 22px 80px}
+header{display:flex; align-items:center; gap:12px; margin-bottom:28px}
+.mark{width:38px;height:38px;border-radius:50%;background:var(--surface);
+  border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center}
+.mark i{width:18px;height:18px;border-radius:50%;background:var(--coral);display:block}
+.brand{font-weight:700;letter-spacing:-.02em}
+h1{font-size:30px;line-height:1.15;letter-spacing:-.03em;margin:0 0 6px}
+.updated{color:var(--muted);font-size:14px;margin:0 0 28px}
+h2{font-size:19px;letter-spacing:-.02em;margin:34px 0 10px}
+h3{font-size:16px;margin:22px 0 6px}
+p,li{color:var(--ink)}
+ul{padding-left:20px}
+li{margin:6px 0}
+a{color:var(--coral)}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;white-space:nowrap}
+.box{background:var(--ice);border-radius:16px;padding:14px 16px;margin:18px 0}
+.box p{margin:0}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:14px}
+footer a{margin-right:14px}
