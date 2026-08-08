@@ -10,3 +10,4 @@ in a private repository.
 
 - [Privacy Policy](https://burakaybi.github.io/toplan-legal/privacy.html)
 - [Terms of Use](https://burakaybi.github.io/toplan-legal/terms.html)
+- [Support](https://burakaybi.github.io/toplan-legal/support.html)
