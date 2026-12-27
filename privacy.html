@@ -15,7 +15,7 @@
 </header>
 
 <h1>Privacy Policy</h1>
-<p class="updated">Last updated 6 August 2026</p>
+<p class="updated">Last updated 27 December 2026</p>
 
 <p>Toplan suggests places to go — an evening out, an afternoon with friends —
 and checks every suggestion against a real venue on the map. This page says
@@ -24,8 +24,8 @@ what the app collects to do that, who it goes to, and how to get rid of it.</p>
 <div class="box">
 <p><strong>The short version.</strong> There are no ads, no analytics SDK and no
 tracking across other apps or websites. Nothing is sold or shared with data
-brokers. What is stored is what a plan is made of, and you can delete all of it
-from inside the app.</p>
+brokers. What is stored is what a plan is made of, and deleting your account
+from inside the app deletes it, with two small exceptions listed below.</p>
 </div>
 
 <h2>Who is responsible</h2>
@@ -35,27 +35,30 @@ from inside the app.</p>
 <h2>What is collected</h2>
 
 <h3>Your account</h3>
-<p>You can sign in with Apple, sign in with Google, or continue as a guest.</p>
+<p>You can look around without an account. One is needed to make or save a plan,
+open or join a room, or subscribe, and you create it by signing in with Apple or
+Google.</p>
 <ul>
-  <li><strong>Apple or Google:</strong> an account identifier, your email
-      address as the provider gives it, and your name if the provider supplies
-      one. If you use Apple's "Hide My Email", we only ever see the relay
-      address Apple generates.</li>
-  <li><strong>Guest:</strong> a random identifier and nothing else. No email,
-      no name.</li>
+  <li>An account identifier, your email address as the provider gives it, and
+      your name if the provider supplies one. If you use Apple's "Hide My
+      Email", we only ever see the relay address Apple generates.</li>
+  <li>If you sign in with Apple, a token from Apple that is used only to
+      disconnect Toplan from your Apple ID when you delete your account.</li>
   <li>A display name, chosen language, and — if you subscribe — which
       subscription you have and when it ends.</li>
 </ul>
 
 <h3>Plans</h3>
 <p>Everything a plan is made of: the area you picked, the day and time, your
-budget, who you are going with, the interests you chose, any note you typed,
-and the stops that came back.</p>
+budget, who you are going with, the interests you chose, any food or
+accessibility needs you selected, any note you typed, and the stops that came
+back. We also count how many AI plans and searches an account has used.</p>
 
 <h3>Location</h3>
 <p>Location is asked for only while you are using the app, and only when you
 choose "use my location" instead of typing a place. The coordinates are sent to
-our server to search for venues nearby, and are kept on the plan they produced.
+our server to search for venues or events nearby, and are kept on the plan they
+produced.
 No background location, no location history, no movement tracking. You can
 refuse — typing a place works exactly as well.</p>
 
@@ -64,8 +67,9 @@ refuse — typing a place works exactly as well.</p>
 paste as a reminder of where you saw the place.</p>
 
 <h3>Rooms</h3>
-<p>A room is a shared board for deciding with friends. Joining needs no account:
-your identity in a room is a random token generated on your device. Stored: the
+<p>A room is a shared board for deciding with friends. Your
+identity in a room is a random token generated on your device, linked to your
+account so your seat survives a new phone. Stored: the
 name you type when you join, the places added, the marks and votes given, and
 the days marked as available. Anyone with the room link can see these.</p>
 
@@ -78,6 +82,17 @@ the notification in. Turning notifications off deletes it.</p>
 your billing address. What we store is what Apple's signed receipt contains: a
 subscription identifier, which product, and when it expires — enough to know
 whether your subscription is live.</p>
+
+<h3>Feedback</h3>
+<p>If you write to us from inside the app: your message, your account's email
+address and identifier, the app and iOS versions, your device model and your
+language.</p>
+
+<h3>Server logs</h3>
+<p>Like any server, ours logs the requests it receives, including the IP address
+and the address requested. These logs are deleted after 30 days. Event searches
+made without an account are also counted per IP address, using a scrambled form
+of the address and not the address itself.</p>
 
 <h3>What is not collected</h3>
 <ul>
@@ -96,39 +111,54 @@ reaches each of them:</p>
 <table>
 <tr><th>Service</th><th>What it receives</th><th>Why</th></tr>
 <tr>
-  <td>Supabase</td>
-  <td>Your account and everything above</td>
-  <td>Database and sign-in. Hosted in the EU (Frankfurt).</td>
-</tr>
-<tr>
-  <td>Render</td>
-  <td>Requests to the Toplan API</td>
-  <td>Runs the server.</td>
-</tr>
-<tr>
-  <td>Google Places</td>
-  <td>The search text and, if you allowed it, your coordinates</td>
-  <td>Finds real venues and their addresses, ratings and hours. No account
-      information is sent.</td>
-</tr>
-<tr>
-  <td>DeepSeek</td>
-  <td>What you asked for: the area, day, budget, who with, your interests and
-      any note you typed</td>
-  <td>Drafts the kinds of place to look for. It is never told who you are —
-      no name, no email, no account id.</td>
-</tr>
-<tr>
-  <td>Ticketmaster</td>
-  <td>A city or coordinates and a date range</td>
-  <td>Finds concerts, theatre and exhibitions.</td>
+  <td>Anthropic (Claude)</td>
+  <td>What you asked for: the area and its coordinates, day and time, budget,
+      who with, your interests, any food or accessibility needs, and any note or
+      change you typed. Also the names of saved places nearby, the stops of a
+      plan you ask it to edit and, when a room decides, the room's name and its
+      chosen places with their notes</td>
+  <td>Drafts the kinds of place to look for, edits plans, and puts a room's
+      stops in order. It is not sent your name, email or account id, unless you
+      type them into a note yourself.</td>
 </tr>
 <tr>
   <td>Apple</td>
-  <td>Payments, and notification delivery</td>
-  <td>Subscriptions and push notifications.</td>
+  <td>Search text and the coordinates searched around; sign-in, payments and
+      notification delivery</td>
+  <td>Apple Maps finds real venues, addresses and routes. Also Sign in with
+      Apple, subscriptions and push notifications.</td>
+</tr>
+<tr>
+  <td>Google Cloud</td>
+  <td>Requests to the Toplan API, and the server logs</td>
+  <td>Runs the server, in the United States.</td>
+</tr>
+<tr>
+  <td>Neon</td>
+  <td>Your account and everything stored above</td>
+  <td>Database, hosted in the United States.</td>
+</tr>
+<tr>
+  <td>Google</td>
+  <td>Your sign-in, if you choose Google</td>
+  <td>Confirms who you are.</td>
+</tr>
+<tr>
+  <td>Ticketmaster</td>
+  <td>Coordinates and a date range</td>
+  <td>Finds concerts, theatre and exhibitions.</td>
+</tr>
+<tr>
+  <td>Resend</td>
+  <td>Feedback you send from the app, with the details listed above</td>
+  <td>Delivers it to our inbox.</td>
 </tr>
 </table>
+
+<p>Under Anthropic's terms for business customers, what we send is not used to
+train its models by default, and is normally deleted within 30 days. Anthropic
+can keep it longer where the law requires it or where its safety systems flag
+misuse.</p>
 
 <p>The AI provider may change; if it does, this page is updated. Nothing is
 sold, rented, or given to advertisers or data brokers.</p>
@@ -142,14 +172,20 @@ deletes the votes.</p>
 
 <h2>How long it is kept</h2>
 <p>Plans, saved places and rooms stay until you delete them or delete your
-account. Venue details fetched from Google are cached for up to seven days.
-Rooms exist until the person who opened one deletes it.</p>
+account. Rooms exist until the person who opened one deletes it. Venue records
+(a name, an address and a point on the map) are shared between plans, say
+nothing about you, and may stay after a plan is deleted. Server logs are kept
+for 30 days.</p>
 
 <h2>Deleting everything</h2>
 <p>In the app: <strong>Settings → Delete account</strong>. This deletes your
 plans, saved places, the rooms you opened, your seats in other people's rooms,
-your notification tokens, your subscription record, your usage counters, your
-profile, and the login itself. It cannot be undone.</p>
+your notification tokens, your subscription record, your usage counters, the
+feedback you sent, your profile, and the login itself. It cannot be undone.</p>
+<p>Two things are not tied to your account, so they are not deleted with it:
+votes you left on somebody else's shared plan, which go when that person stops
+sharing it, and feedback already delivered to our inbox. Write to us and we will
+delete that too.</p>
 <p>Deleting your Toplan account does not cancel an App Store subscription —
 Apple owns that. Cancel it in your Apple ID settings.</p>
 <p>You can also write to <a href="mailto:burakaybi@gmail.com">burakaybi@gmail.com</a>
